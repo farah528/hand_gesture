@@ -1,0 +1,33 @@
+{
+  "best_model": "SVM",
+  "models": {
+    "SVM": {
+      "accuracy": 0.9948,
+      "precision_weighted": 0.9949,
+      "recall_weighted": 0.9948,
+      "f1_weighted": 0.9948,
+      "f1_macro": 0.9902,
+      "train_time_sec": 139.15,
+      "inference_ms_per_sample": 0.2695,
+      "best_params": {
+        "C": 50,
+        "gamma": "scale",
+        "kernel": "rbf"
+      }
+    },
+    "RandomForest": {
+      "accuracy": 0.9895,
+      "precision_weighted": 0.9896,
+      "recall_weighted": 0.9895,
+      "f1_weighted": 0.9893,
+      "f1_macro": 0.9748,
+      "train_time_sec": 321.89,
+      "inference_ms_per_sample": 0.0581,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      }
+    }
+  }
+}

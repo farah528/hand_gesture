@@ -1,71 +1,32 @@
-import time, joblib
-import numpy as np, pandas as pd
-import matplotlib.pyplot as plt, seaborn as sns
-from sklearn.svm import SVC
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import make_pipeline
-from sklearn.model_selection import GridSearchCV
-from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+"""Standalone training script delegating to src.dataset_preparation, src.training, and src.evaluation."""
 
-df = pd.read_csv("data/landmarks.csv", dtype={"subject": str})
-feat_cols = [c for c in df.columns if c.startswith("f")]
+from __future__ import annotations
 
-subjects_train = set(df[df.split == "train"].subject)
-subjects_test  = set(df[df.split == "test"].subject)
+import argparse
+import json
 
-if "none" not in subjects_train and not (subjects_train & subjects_test):
-    # Cas A : le split fourni est déjà par sujet
-    train, test = df[df.split == "train"], df[df.split == "test"]
-    print("Split fourni par Kaggle (par sujet) utilisé.")
-else:
-    # Cas B : pas d'info de sujet fiable
-    train, test = df[df.split == "train"], df[df.split == "test"]
-    print("ATTENTION : split non garanti par sujet, risque de fuite de données.")
+from src.config import load_config
+from src.dataset_preparation import prepare_dataset
+from src.evaluation import evaluate_model
+from src.training import train_and_compare_models
 
-X_train, y_train = train[feat_cols].values, train.label.values
-X_test,  y_test  = test[feat_cols].values,  test.label.values
 
-# Augmentation : miroir (main gauche/droite) sur le train uniquement
-X_mirror = X_train.copy().reshape(-1, 21, 3)
-X_mirror[:, :, 0] *= -1
-X_train = np.vstack([X_train, X_mirror.reshape(-1, 63)])
-y_train = np.concatenate([y_train, y_train])
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Prepare dataset, train SVM & Random Forest, and evaluate.")
+    parser.add_argument("--no-mirror", action="store_true", help="Disable horizontal mirror augmentation.")
+    parser.add_argument("--no-grid-search", action="store_true", help="Skip GridSearchCV.")
+    args = parser.parse_args()
 
-models = {
-    "SVM": GridSearchCV(
-        make_pipeline(StandardScaler(), SVC(probability=True)),
-        {"svc__C": [1, 10, 100], "svc__gamma": ["scale", 0.01], "svc__kernel": ["rbf"]},
-        cv=3, n_jobs=-1),
-    "RandomForest": GridSearchCV(
-        RandomForestClassifier(random_state=42),
-        {"n_estimators": [100, 200], "max_depth": [None, 20]},
-        cv=3, n_jobs=-1),
-}
+    cfg = load_config()
+    prep_rep = prepare_dataset(cfg, use_mirror_augmentation=not args.no_mirror)
+    print("Dataset prepared:", json.dumps(prep_rep, indent=2))
 
-best_name, best_acc, best_model = None, 0, None
-for name, gs in models.items():
-    t0 = time.time(); gs.fit(X_train, y_train); t_train = time.time() - t0
-    model = gs.best_estimator_
+    train_rep = train_and_compare_models(cfg, use_grid_search=not args.no_grid_search)
+    print("Training complete. Best model:", train_rep["best_model_name"], train_rep["best_metrics"])
 
-    t0 = time.time(); y_pred = model.predict(X_test)
-    t_inf = (time.time() - t0) / len(X_test) * 1000          # ms / échantillon
+    eval_rep = evaluate_model(cfg)
+    print(f"Evaluation accuracy={eval_rep['accuracy']:.4f} | weighted F1={eval_rep['f1_weighted']:.4f}")
 
-    acc = accuracy_score(y_test, y_pred)
-    print(f"\n=== {name} === acc={acc:.4f} | train={t_train:.1f}s | inférence={t_inf:.3f} ms")
-    print("Meilleurs paramètres :", gs.best_params_)
-    print(classification_report(y_test, y_pred))
 
-    cm = confusion_matrix(y_test, y_pred, labels=sorted(set(y_test)))
-    plt.figure(figsize=(7, 6))
-    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
-                xticklabels=sorted(set(y_test)), yticklabels=sorted(set(y_test)))
-    plt.title(f"Matrice de confusion - {name}")
-    plt.ylabel("Réel"); plt.xlabel("Prédit"); plt.tight_layout()
-    plt.savefig(f"results/cm_{name}.png", dpi=150); plt.close()
-
-    if acc > best_acc:
-        best_name, best_acc, best_model = name, acc, model
-
-joblib.dump(best_model, "models/gesture_model.joblib")
-print(f"\nMeilleur modèle : {best_name} ({best_acc:.4f}) sauvegardé.")
+if __name__ == "__main__":
+    main()

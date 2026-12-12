@@ -1,0 +1,76 @@
+{
+  "best_model_name": "SVM",
+  "trained_at_utc": "2026-12-12T11:27:32.435305+00:00",
+  "num_classes": 20,
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19"
+  ],
+  "feature_dim": 63,
+  "train_samples": 31866,
+  "test_samples": 5160,
+  "split_strategy": "predefined_train_test_split",
+  "mirror_augmented": true,
+  "best_metrics": {
+    "accuracy": 0.9948,
+    "precision_weighted": 0.9949,
+    "recall_weighted": 0.9948,
+    "f1_weighted": 0.9948,
+    "f1_macro": 0.9902,
+    "train_time_sec": 139.15,
+    "inference_ms_per_sample": 0.2695,
+    "best_params": {
+      "C": 50,
+      "gamma": "scale",
+      "kernel": "rbf"
+    }
+  },
+  "all_models": {
+    "SVM": {
+      "accuracy": 0.9948,
+      "precision_weighted": 0.9949,
+      "recall_weighted": 0.9948,
+      "f1_weighted": 0.9948,
+      "f1_macro": 0.9902,
+      "train_time_sec": 139.15,
+      "inference_ms_per_sample": 0.2695,
+      "best_params": {
+        "C": 50,
+        "gamma": "scale",
+        "kernel": "rbf"
+      }
+    },
+    "RandomForest": {
+      "accuracy": 0.9895,
+      "precision_weighted": 0.9896,
+      "recall_weighted": 0.9895,
+      "f1_weighted": 0.9893,
+      "f1_macro": 0.9748,
+      "train_time_sec": 321.89,
+      "inference_ms_per_sample": 0.0581,
+      "best_params": {
+        "max_depth": null,
+        "min_samples_split": 2,
+        "n_estimators": 300
+      }
+    }
+  }
+}

@@ -1,30 +1,20 @@
-import numpy as np
-import cv2
+"""Backward-compatible helper module delegating to src.preprocessing and src.hand_detector."""
 
-def pad_to_square(img):
-    """Ajoute des bandes noires pour obtenir une image carrée (meilleure détection)."""
-    h, w = img.shape[:2]
-    size = max(h, w)
-    top = (size - h) // 2
-    left = (size - w) // 2
-    return cv2.copyMakeBorder(img, top, size - h - top, left, size - w - left,
-                              cv2.BORDER_CONSTANT, value=(0, 0, 0))
+from src.hand_detector import draw_hand_landmarks, landmarks_to_features
+from src.preprocessing import pad_to_square, preprocess_for_mediapipe
 
-def preprocess(img_bgr, size=480, gray=True):
-    """Prétraitement : niveaux de gris + CLAHE (contraste) + redimensionnement."""
-    if gray:
-        g = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
-        g = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)
-        img_bgr = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)  # MediaPipe veut 3 canaux
-    img_bgr = pad_to_square(img_bgr)
-    return cv2.resize(img_bgr, (size, size))
 
-def landmarks_to_features(hand_landmarks, w, h):
-    """21 points MediaPipe -> vecteur de 63 valeurs normalisées."""
-    pts = np.array([[l.x * w, l.y * h, l.z * w] for l in hand_landmarks.landmark])
-    pts = pts - pts[0]                                   # 1) origine = poignet
-    scale = np.linalg.norm(pts[:, :2], axis=1).max()     # 2) taille de la main
-    if scale < 1e-6:
-        scale = 1.0
-    pts = pts / scale
-    return pts.flatten()                                 # 63 valeurs
+def preprocess(img_bgr, size=224, gray=False):
+    """Preprocess a BGR image for MediaPipe hand detection."""
+    rgb, _ = preprocess_for_mediapipe(img_bgr, target_size=size, apply_clahe=gray)
+    import cv2
+    return cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+
+
+__all__ = [
+    "pad_to_square",
+    "preprocess",
+    "preprocess_for_mediapipe",
+    "landmarks_to_features",
+    "draw_hand_landmarks",
+]
