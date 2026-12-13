@@ -1,0 +1,151 @@
+{
+  "total_processed": 24000,
+  "total_detected": 21093,
+  "total_failed": 2907,
+  "overall_detection_rate_pct": 87.89,
+  "classes_with_detections": 20,
+  "total_classes": 20,
+  "feature_dim": 63,
+  "pass_breakdown": {
+    "1": 20508,
+    "2": 585
+  },
+  "split_stats": {
+    "test": {
+      "total": 6000,
+      "detected": 5160,
+      "failed": 840,
+      "detection_rate_pct": 86.0
+    },
+    "train": {
+      "total": 18000,
+      "detected": 15933,
+      "failed": 2067,
+      "detection_rate_pct": 88.52
+    }
+  },
+  "per_class_stats": {
+    "0": {
+      "total": 1200,
+      "detected": 1199,
+      "failed": 1,
+      "detection_rate_pct": 99.92
+    },
+    "1": {
+      "total": 1200,
+      "detected": 1183,
+      "failed": 17,
+      "detection_rate_pct": 98.58
+    },
+    "2": {
+      "total": 1200,
+      "detected": 1134,
+      "failed": 66,
+      "detection_rate_pct": 94.5
+    },
+    "3": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "4": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "5": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "6": {
+      "total": 1200,
+      "detected": 1195,
+      "failed": 5,
+      "detection_rate_pct": 99.58
+    },
+    "7": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "8": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "9": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "10": {
+      "total": 1200,
+      "detected": 1194,
+      "failed": 6,
+      "detection_rate_pct": 99.5
+    },
+    "11": {
+      "total": 1200,
+      "detected": 352,
+      "failed": 848,
+      "detection_rate_pct": 29.33
+    },
+    "12": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "13": {
+      "total": 1200,
+      "detected": 1060,
+      "failed": 140,
+      "detection_rate_pct": 88.33
+    },
+    "14": {
+      "total": 1200,
+      "detected": 82,
+      "failed": 1118,
+      "detection_rate_pct": 6.83
+    },
+    "15": {
+      "total": 1200,
+      "detected": 751,
+      "failed": 449,
+      "detection_rate_pct": 62.58
+    },
+    "16": {
+      "total": 1200,
+      "detected": 1113,
+      "failed": 87,
+      "detection_rate_pct": 92.75
+    },
+    "17": {
+      "total": 1200,
+      "detected": 1200,
+      "failed": 0,
+      "detection_rate_pct": 100.0
+    },
+    "18": {
+      "total": 1200,
+      "detected": 1156,
+      "failed": 44,
+      "detection_rate_pct": 96.33
+    },
+    "19": {
+      "total": 1200,
+      "detected": 1074,
+      "failed": 126,
+      "detection_rate_pct": 89.5
+    }
+  },
+  "landmarks_csv": "C:\\Users\\joy\\Desktop\\projet cv\\hand_gesture\\data\\processed\\landmarks.csv",
+  "failures_csv": "C:\\Users\\joy\\Desktop\\projet cv\\hand_gesture\\data\\processed\\extraction_failures.csv"
+}

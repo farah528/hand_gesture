@@ -1,0 +1,10 @@
+{
+  "target_size": 192,
+  "silhouette_max_dim": 96,
+  "wrist_extension_px": 30,
+  "pad_ratio": 0.5,
+  "shade_min": 0.6,
+  "samples_previewed": 8,
+  "silhouette_conditioned": 8,
+  "figure_path": "C:\\Users\\joy\\Desktop\\projet cv\\hand_gesture\\results\\figures\\preprocessing_examples.png"
+}

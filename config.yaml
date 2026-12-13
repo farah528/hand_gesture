@@ -1,0 +1,74 @@
+# Hand Gesture Recognition Project Configuration
+
+project:
+  name: "Hand Gesture Recognition (Image / Video / Live)"
+  random_state: 42
+
+paths:
+  # Primary dataset location (relative to hand_gesture/ project root)
+  # Resolves automatically to ../train/train and ../test/test when present,
+  # falling back to data/test/train/train and data/test/test if needed.
+  train_dir: "../train/train"
+  test_dir: "../test/test"
+  fallback_train_dir: "data/test/train/train"
+  fallback_test_dir: "data/test/test"
+
+  processed_dir: "data/processed"
+  cleaned_manifest: "data/processed/cleaned_manifest.csv"
+  landmarks_csv: "data/processed/landmarks.csv"
+  extraction_failures_csv: "data/processed/extraction_failures.csv"
+  prepared_dataset: "data/processed/prepared_dataset.joblib"
+
+  models_dir: "models"
+  best_model: "models/best_model.joblib"
+  legacy_model: "models/gesture_model.joblib"
+  svm_model: "models/svm_model.joblib"
+  rf_model: "models/rf_model.joblib"
+  scaler: "models/scaler.joblib"
+  label_encoder: "models/label_encoder.joblib"
+  model_metadata: "models/model_metadata.json"
+
+  results_dir: "results"
+  figures_dir: "results/figures"
+  reports_dir: "results/reports"
+
+data:
+  supported_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".webp"]
+  min_image_dim: 16
+  max_sample_images_per_class: 5
+
+preprocessing:
+  target_size: 192
+  silhouette_max_dim: 96
+  silhouette_upscale: 128
+  silhouette_threshold: 90
+  wrist_extension_px: 30
+  pad_ratio: 0.50
+  shade_min: 0.60
+  blur_kernel: 5
+
+mediapipe:
+  max_num_hands: 1
+  model_complexity: 1
+  static_min_detection_confidence: 0.05
+  video_min_detection_confidence: 0.50
+  video_min_tracking_confidence: 0.50
+  enable_fallback_passes: true
+
+training:
+  test_size: 0.25
+  use_mirror_augmentation: true
+  cv_folds: 3
+  svm:
+    C: [1, 10, 50]
+    gamma: ["scale", 0.01]
+    kernel: ["rbf"]
+  random_forest:
+    n_estimators: [150, 300]
+    max_depth: [null, 25]
+    min_samples_split: [2, 5]
+
+inference:
+  smoothing_window: 7
+  confidence_threshold: 0.35
+  webcam_index: 0
